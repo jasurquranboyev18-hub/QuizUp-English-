@@ -1,0 +1,53 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="g1" cx="0%" cy="0%" r="60%">
+      <stop offset="0%" style="stop-color:#0ea5e9;stop-opacity:0.2"/>
+      <stop offset="100%" style="stop-color:#0a0a0f;stop-opacity:0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="100%" cy="100%" r="60%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.15"/>
+      <stop offset="100%" style="stop-color:#0a0a0f;stop-opacity:0"/>
+    </radialGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0ea5e9"/>
+      <stop offset="100%" style="stop-color:#8b5cf6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#0a0a0f"/>
+  <rect width="1200" height="630" fill="url(#g1)"/>
+  <rect width="1200" height="630" fill="url(#g2)"/>
+
+  <!-- Border -->
+  <rect x="1" y="1" width="1198" height="628" rx="0" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
+
+  <!-- Badge -->
+  <rect x="80" y="80" width="220" height="44" rx="22" fill="rgba(14,165,233,0.15)" stroke="rgba(14,165,233,0.3)" stroke-width="1"/>
+  <text x="190" y="108" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="600" fill="#0ea5e9">⚡ QuizUp English</text>
+
+  <!-- Title -->
+  <text x="80" y="210" font-family="system-ui" font-size="78" font-weight="800" fill="white">Ingliz tilini</text>
+  <text x="80" y="300" font-family="system-ui" font-size="78" font-weight="800" fill="url(#textGrad)">bepul o'rgan</text>
+
+  <!-- Desc -->
+  <text x="80" y="360" font-family="system-ui" font-size="28" fill="#94a3b8">Quiz, turnir, leaderboard — 10 ta tilda interfeys</text>
+
+  <!-- Stats -->
+  <text x="80" y="450" font-family="system-ui" font-size="42" font-weight="800" fill="white">10+</text>
+  <text x="80" y="480" font-family="system-ui" font-size="16" fill="#64748b">Til</text>
+
+  <text x="230" y="450" font-family="system-ui" font-size="42" font-weight="800" fill="white">100+</text>
+  <text x="230" y="480" font-family="system-ui" font-size="16" fill="#64748b">Quiz</text>
+
+  <text x="400" y="450" font-family="system-ui" font-size="42" font-weight="800" fill="white">∞</text>
+  <text x="400" y="480" font-family="system-ui" font-size="16" fill="#64748b">O'rganish</text>
+
+  <!-- URL -->
+  <text x="1120" y="590" text-anchor="end" font-family="system-ui" font-size="20" fill="#475569">quizup.uz</text>
+
+  <!-- Right decoration -->
+  <circle cx="950" cy="315" r="180" fill="none" stroke="rgba(14,165,233,0.08)" stroke-width="40"/>
+  <circle cx="950" cy="315" r="120" fill="none" stroke="rgba(139,92,246,0.06)" stroke-width="30"/>
+  <text x="950" y="340" text-anchor="middle" font-family="system-ui" font-size="100">⚡</text>
+</svg>

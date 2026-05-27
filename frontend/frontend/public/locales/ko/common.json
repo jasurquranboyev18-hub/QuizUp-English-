@@ -1,0 +1,14 @@
+{
+  "nav": { "home": "홈", "quizzes": "퀴즈", "leaderboard": "순위표", "profile": "프로필", "signOut": "로그아웃" },
+  "home": { "welcome": "환영합니다", "subtitle": "오늘 영어 실력을 향상시킬 준비가 되셨나요?", "dailyTitle": "오늘의 퀴즈", "dailyDesc": "연속 기록을 유지하세요! +40 XP 보너스", "startNow": "시작하기 →", "todaysChallenge": "오늘의 도전", "allQuizzes": "모든 퀴즈", "viewAll": "모두 보기 →", "topPlayers": "상위 플레이어", "myBadges": "내 배지" },
+  "stats": { "level": "레벨", "xp": "XP 포인트", "score": "총 점수", "streak": "연속 일수" },
+  "quiz": { "question": "문제", "of": "/", "correct": "정답", "exit": "← 나가기", "correct_answer": "✅ 정답! 잘했어요!", "wrong_answer": "❌ 오답", "next": "다음 문제 →", "finish": "🏁 퀴즈 완료", "loading": "퀴즈 로딩 중...", "calculating": "결과 계산 중...", "noQuestions": "이 퀴즈에는 문제가 없습니다" },
+  "result": { "excellent": "훌륭해요!", "great": "잘했어요!", "good": "좋은 시도", "keep": "계속 노력하세요", "score": "점수", "correct": "정답", "wrong": "오답", "total": "합계", "earned": "획득", "time": "시간", "rank": "순위", "review": "답변 검토", "levelUp": "레벨 업!", "newLevel": "이제 레벨", "newBadges": "새 배지!", "home": "🏠 홈", "retry": "🔄 다시 시도", "ranks": "🏆 순위표" },
+  "auth": { "login": "로그인 →", "register": "무료 계정 만들기 →", "loginTitle": "다시 오셨군요!", "loginSub": "학습을 계속하려면 로그인하세요", "registerTitle": "계정 만들기", "registerSub": "수천 명의 영어 학습자들과 함께하세요", "email": "이메일", "password": "비밀번호", "name": "이름", "phone": "전화번호 (선택)", "noAccount": "계정이 없으신가요?", "createFree": "무료로 만들기", "hasAccount": "이미 계정이 있으신가요?", "signIn": "로그인", "loggingIn": "로그인 중...", "creating": "계정 생성 중..." },
+  "leaderboard": { "title": "순위표", "yourRank": "내 순위", "global": "🌍 글로벌", "today": "📅 오늘", "you": "나", "pts": "점", "noData": "아직 데이터 없음", "noDataDesc": "퀴즈를 완료하여 여기에 나타나세요!" },
+  "profile": { "overview": "📊 개요", "history": "📜 기록", "badges": "🎖 배지", "memberSince": "가입일", "dayStreak": "일 연속", "totalScore": "총 점수", "quizzesDone": "완료한 퀴즈", "avgScore": "평균 점수", "accountInfo": "계정 정보", "email": "이메일", "phone": "전화번호", "role": "역할", "xp": "XP", "noHistory": "아직 기록 없음", "noHistoryDesc": "첫 퀴즈를 도전해보세요!", "noBadges": "아직 배지 없음", "noBadgesDesc": "퀴즈를 완료하여 배지를 획득하세요!", "signOut": "로그아웃", "adminPanel": "⚙️ 관리자 패널", "editName": "이름 수정", "save": "저장", "cancel": "✕", "nameUpdated": "이름이 업데이트되었습니다!" },
+  "categories": { "GRAMMAR": "문법", "VOCABULARY": "어휘", "READING": "읽기", "IELTS_BASIC": "IELTS 기초", "ALL": "전체" },
+  "difficulty": { "ALL": "전체", "BEGINNER": "초급", "INTERMEDIATE": "중급", "ADVANCED": "고급" },
+  "common": { "loading": "로딩 중...", "search": "🔍 퀴즈 검색...", "showing": "표시 중", "advertisement": "광고", "questions": "문", "minutes": "분", "notFound": "퀴즈를 찾을 수 없음", "adjustFilters": "필터를 조정해보세요" },
+  "notifications": { "title": "알림", "empty": "알림 없음", "emptyDesc": "모두 확인했습니다!", "newBadge": "새 배지 획득", "levelUp": "레벨 업!", "streakReminder": "연속 기록을 끊지 마세요!", "dailyReady": "오늘의 퀴즈가 준비되었습니다" }
+}

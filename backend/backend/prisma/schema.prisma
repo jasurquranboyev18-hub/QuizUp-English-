@@ -1,0 +1,193 @@
+// QuizUp English — Production PostgreSQL Schema
+// Supports 100k+ users with proper indexing
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── ENUMS ────────────────────────────────────────────────────────────────────
+enum Role {
+  USER
+  ADMIN
+}
+
+enum Category {
+  GRAMMAR
+  VOCABULARY
+  READING
+  IELTS_BASIC
+}
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
+
+// ─── USERS ────────────────────────────────────────────────────────────────────
+model User {
+  id          String    @id @default(cuid())
+  name        String
+  email       String    @unique
+  phone       String?   @unique
+  password    String
+  role        Role      @default(USER)
+
+  // Gamification
+  xp          Int       @default(0)
+  level       Int       @default(1)
+  totalScore  Int       @default(0)
+  streak      Int       @default(0)
+  lastLogin   DateTime?
+  lastQuizAt  DateTime?
+
+  // Status
+  isActive    Boolean   @default(true)
+  isVerified  Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  // Relations
+  results     Result[]
+  badges      UserBadge[]
+  refreshTokens RefreshToken[]
+  sessions    UserSession[]
+
+  @@index([email])
+  @@index([totalScore(sort: Desc)])
+  @@index([xp(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+  @@map("users")
+}
+
+// ─── REFRESH TOKENS ───────────────────────────────────────────────────────────
+model RefreshToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  revokedAt DateTime?
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([token])
+  @@index([userId])
+  @@map("refresh_tokens")
+}
+
+// ─── USER SESSIONS ────────────────────────────────────────────────────────────
+model UserSession {
+  id         String   @id @default(cuid())
+  userId     String
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("user_sessions")
+}
+
+// ─── QUIZZES ──────────────────────────────────────────────────────────────────
+model Quiz {
+  id          String     @id @default(cuid())
+  title       String
+  description String?
+  category    Category
+  difficulty  Difficulty @default(BEGINNER)
+  timeLimit   Int?
+  isActive    Boolean    @default(true)
+  isDaily     Boolean    @default(false)
+  xpReward    Int        @default(20)
+  thumbnail   String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  questions   Question[]
+  results     Result[]
+
+  @@index([category])
+  @@index([isActive, isDaily])
+  @@index([createdAt(sort: Desc)])
+  @@map("quizzes")
+}
+
+// ─── QUESTIONS ────────────────────────────────────────────────────────────────
+model Question {
+  id            String   @id @default(cuid())
+  quizId        String
+  text          String
+  optionA       String
+  optionB       String
+  optionC       String
+  optionD       String
+  correctAnswer String
+  explanation   String?
+  sortOrder     Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  quiz          Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@index([quizId, sortOrder])
+  @@map("questions")
+}
+
+// ─── RESULTS ─────────────────────────────────────────────────────────────────
+model Result {
+  id          String   @id @default(cuid())
+  userId      String
+  quizId      String
+  score       Int
+  totalQ      Int
+  correctQ    Int
+  wrongQ      Int
+  percentage  Float
+  timeTaken   Int?
+  answers     Json     @default("[]")
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  quiz        Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([quizId])
+  @@index([createdAt(sort: Desc)])
+  @@index([userId, quizId])
+  @@map("results")
+}
+
+// ─── BADGES ───────────────────────────────────────────────────────────────────
+model Badge {
+  id          String      @id @default(cuid())
+  name        String      @unique
+  description String
+  icon        String
+  condition   Json        @default("{}")
+  createdAt   DateTime    @default(now())
+
+  users       UserBadge[]
+
+  @@map("badges")
+}
+
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  badgeId   String
+  earnedAt  DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge     Badge    @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeId])
+  @@index([userId])
+  @@map("user_badges")
+}

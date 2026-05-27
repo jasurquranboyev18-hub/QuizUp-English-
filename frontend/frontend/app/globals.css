@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #1a1a26;
+  --bg4: #242433;
+  --bg5: #2e2e42;
+  --brand: #0ea5e9;
+  --brand2: #0284c7;
+  --accent: #8b5cf6;
+  --gold: #f59e0b;
+  --green: #10b981;
+  --red: #ef4444;
+  --border: rgba(255,255,255,0.08);
+}
+
+* { box-sizing: border-box; }
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--bg5); border-radius: 3px; }
+
+.glass {
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-brand { box-shadow: 0 0 30px rgba(14,165,233,0.25); }
+.glow-accent { box-shadow: 0 0 30px rgba(139,92,246,0.25); }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-8px); }
+  40%     { transform: translateX(8px); }
+  60%     { transform: translateX(-5px); }
+  80%     { transform: translateX(5px); }
+}
+@keyframes pop {
+  0%   { transform: scale(0.95); }
+  60%  { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+@keyframes pulse-ring {
+  0%,100% { opacity: 1; }
+  50%      { opacity: 0.6; }
+}
+
+.animate-fadeup  { animation: fadeUp 0.28s ease both; }
+.animate-shake   { animation: shake 0.4s ease; }
+.animate-pop     { animation: pop 0.25s ease; }
+.animate-pulse-ring { animation: pulse-ring 0.7s ease infinite; }
+
+/* Skip to main content — keyboard accessibility */
+.skip-link {
+  position: absolute;
+  top: -50px;
+  left: 0;
+  z-index: 9999;
+  background: #0ea5e9;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 0 0 8px 0;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  transition: top 0.2s;
+}
+.skip-link:focus {
+  top: 0;
+}
